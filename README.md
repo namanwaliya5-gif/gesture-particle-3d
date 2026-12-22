@@ -48,22 +48,9 @@ Start on **Heart** and hold up your index and middle fingers in a V. When the pr
 3. **Render.** [HudController](src/ui/HudController.ts) selects the next shape. [ParticleEngine](src/engine/ParticleEngine.ts) passes the current and target positions to a [vertex shader](src/shaders/particleShaders.ts), which moves the particles between them.
 
 <details>
-<summary><strong>Follow both input paths through the code</strong></summary>
+<summary><strong>Explore the input and rendering diagram</strong></summary>
 
-```mermaid
-flowchart TD
-    A["Camera frame"] --> B["MediaPipe hand landmarks"]
-    B --> C["GestureStabilizer"]
-    C --> D["HudController"]
-    E["Keyboard and on-screen controls"] --> D
-    D --> F["ParticleEngine"]
-    G["Template positions"] --> F
-    H["Mouse or touch drag"] --> I["OrbitControls"]
-    I --> J["Three.js camera"]
-    J --> K["Rendered frame"]
-    F --> L["Particle shaders"]
-    L --> K
-```
+[<img src="docs/architecture.svg" width="100%" alt="Gesture and keyboard events reach HudController, which updates ParticleEngine. OrbitControls handles the camera. The shaders and camera feed the rendered frame.">](docs/architecture.svg)
 
 [App entry point](src/main.ts) · [Palette definitions](src/palettes.ts) · [Post-processing](src/shaders/cinemaShaders.ts) · [Burst audio](src/audio/SoundEngine.ts)
 
